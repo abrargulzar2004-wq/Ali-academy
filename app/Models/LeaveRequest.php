@@ -140,6 +140,16 @@ class LeaveRequest extends Model
         return $this->duration > 7;
     }
 
+    /**
+     * Check if leave is short leave (1 to 3 days).
+     *
+     * @return bool
+     */
+    public function isShortLeave(): bool
+    {
+        return $this->duration >= 1 && $this->duration <= 3;
+    }
+
     /*
     |--------------------------------------------------------------------------
     | UI Helper Attributes
